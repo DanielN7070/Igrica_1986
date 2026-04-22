@@ -62,6 +62,14 @@ public class Player : MonoBehaviour
     }
     private void SetAnimation(float moveInput )
     {
+        if (moveInput < 0)
+        {
+            spriteRenderer.flipX = true;
+        } else if (moveInput > 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+
         if (isGrounded)
         {
             if (moveInput == 0)
