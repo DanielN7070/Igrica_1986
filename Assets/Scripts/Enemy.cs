@@ -1,0 +1,28 @@
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public float speed = 2f;
+    public Transform[] points;
+
+    private int i;
+    private SpriteRenderer spriteRanderer; 
+    void Start()
+    {
+        spriteRanderer = GetComponent<SpriteRenderer>();
+    }
+
+    void Update()
+    {
+        if (Vector2.Distance(transform.position, points[i].position) < 0.025f)
+        {
+            i++;
+            if (i == points.Length)
+            {
+                i = 0;
+            }
+        }
+        transform.position = Vector2.MoveTowards(transform.position, points[i].position, speed = Time.deltaTime);
+        spriteRanderer.flipX = (transform.position.x - points[i].position.x) < 0f;
+    }
+}
